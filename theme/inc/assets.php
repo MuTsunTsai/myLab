@@ -79,12 +79,19 @@ function mylab_enqueue_assets() {
 add_action( 'wp_enqueue_scripts', 'mylab_enqueue_assets' );
 
 /**
- * WP Githuber MD 會自行載入舊版的 KaTeX 與 Mermaid；改由佈景主題處理，所以把它們移除。
+ * WP Githuber MD 會自行在前端渲染 KaTeX 與 Mermaid；改由佈景主題處理，所以把它的前端資源移除。
  *
- * 外掛輸出的 inline 腳本會以 typeof katex / mermaid 判斷，函式庫不存在時就不會動作，因此不必另外處理。
+ * 舊版外掛以傳統 script 載入函式庫，再由 inline 腳本以 typeof katex / mermaid 判斷是否處理；
+ * 新版改為 script module（@githuber-md/frontend），自帶函式庫並直接渲染同一批元素，
+ * 會跟主題搶著渲染（主題讀到已渲染的文字而解析失敗），所以也要一併移除。
  * 有些資源是在頁尾才 enqueue 的，所以在印出頁尾腳本前再執行一次。
  */
 function mylab_dequeue_markdown_assets() {
+	// wp_dequeue_script_module() 自 WordPress 6.5 起提供
+	if ( function_exists( 'wp_dequeue_script_module' ) ) {
+		wp_dequeue_script_module( '@githuber-md/frontend' );
+	}
+
 	/**
 	 * 要移除的資源 handle。
 	 *

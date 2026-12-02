@@ -1,6 +1,7 @@
 /**
  * 以 KaTeX 渲染數學式。
- * 刻意不把 katex 掛到 window 上，這樣 Githuber MD 殘留的 inline 腳本（以 typeof katex 判斷）就不會重複處理。
+ * 刻意不把 katex 掛到 window 上，這樣舊版 Githuber MD 殘留的 inline 腳本（以 typeof katex 判斷）就不會重複處理。
+ * 新版 Githuber MD 的前端模組會自行渲染，由 theme/inc/assets.php 移除。
  */
 import katex from "katex";
 import "katex/dist/katex.min.css";

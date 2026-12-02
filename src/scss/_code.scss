@@ -103,8 +103,13 @@ code, kbd, samp, pre {
 
 // ----- KaTeX -----
 
+// KaTeX 的 CSS 跟著動態載入的 chunk 後到，同樣權重會被它的 font: 1.21em 蓋掉，所以多加一層提高權重
+.math-block .katex,
+.math-inline .katex {
+	font-size: 1em;
+}
+
 .katex {
-	font-size: 1rem;
 	color: #fff;
 
 	// 給螢幕報讀器的 MathML 雖然被 clip 隱藏，寬度仍會撐出水平捲軸
